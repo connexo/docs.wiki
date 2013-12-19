@@ -1,0 +1,629 @@
+# Complete list
+
+All entry points are relative to **/api**:
+
+ * [/version](#api_version)
+ * [/simulate](#api_simulate)
+ * [/subscriber/list](#api_subscriber_list)
+ * [/subscriber/:subscriber_id/accounts](#api_subscriber_accounts)
+ * [/subscriber/recharge](#api_subscriber_recharge)
+ * [/:account_id/billing_period/close](#api_billing_period_close)
+ * [/plan/list](#api_plan_list)
+ * [/plan](#api_plan)
+ * [/plan/:plan_id](#api_plan_id)
+ * [/stats/billing](#api_stats_billing)
+ * [/stats/carrier_seconds](#api_stats_carrier_seconds)
+ * [/stats/carrier_minutes](#api_stats_carrier_minutes) 
+ * [/stats/trunk_usage](#api_stats_trunk_usage)
+ * [/stats/carrier_status](#api_stats_carrier_status)
+ * [/stats/driver_status_by_carrier](#api_stats_driver_status_by_carrier)
+  
+----
+
+# Errors
+Very often (precisely when generic errors can be returned), the API will return a status code 400 (or other error code statuses) and the following json format:
+```json
+  {
+    "error": {
+      "payload": "account_id,amount,description",
+      "description": "missing_parameters"
+    }
+  }
+```
+Be prepared for those messages!
+
+# <a id="api_version">/version</a>
+
+## Description
+Returns the version number of the middleware and the switch. 
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+
+## Example
+    $ curl -k https://api.connexo.net/version
+
+```json
+{
+  "middleware_version": "1",
+  "switch_version": "1",
+  "webapp_version": "1"
+}
+```
+
+In case of errors communicating with the switch, the **switch_version** field is "error"
+
+----
+# <a id="api_simulate">/simulate</a>
+
+## Description
+Simulates a call, returning an array of json calls (1 per route found to terminate the call, see the [Call Json Format](https://github.com/vip2phone/switch/wiki/Call-Json-Format)).
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+
+## Required Arguments
+
+ * __from__: **E164** number. **MUST** be an existant DID in the system.
+ * __to__: Dialed number, as that particular subscriber would dial (i.e: probably *not* in E164).
+ * __call_length__: Duration in seconds for the simulated call.
+ 
+## Example
+    $ curl -k "https://api.connexo.net/simulate? \
+           "from=12035551234 \
+           "&to=00154115551122 \
+           "&call_length=15"
+----
+# <a id="api_subscriber_list">/subscriber/list</a>
+
+## Description
+Returns the complete list of all subscribers.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+
+## Example
+    $ curl -k "https://api.connexo.net/subscriber/list"
+
+```json
+  [
+    {
+      "id": 1,
+      "name": "Vip2Phone",
+      "contact_name": "",
+      "created": "2013-05-29T09:40:59-03:00"
+    }
+  ]
+```
+----
+# <a id="api_subscriber_accounts">/subscriber/:subscriber_id/accounts</a>
+
+## Description
+Returns the complete list of all the accounts known for the given subscriber.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 404 (on unknown subcriber_id)
+ * 400 (on invalid subscriber_id)
+
+## Required Arguments
+
+ * __subscriber_id__: Integer > 0
+
+## Example
+    $ curl -k "https://api.connexo.net/subscriber/1/accounts"
+
+```json
+  [
+    {
+      "id": 1,
+      "funds": "100000.0",
+      "credit": "0.0",
+      "subscriber_id": 1,
+      "plan_id": 1,
+      "postpaid": true,
+      "description": "account description",
+      "billing_period": {
+        "from": "2013-01-01",
+        "to": null
+      },
+      "settings": {
+        "postpaid": {
+          "billing_day": "month:1"
+        }
+      },
+      "created": "2013-05-29T09:40:59-03:00"
+    }
+  ]
+```
+----
+# <a id="api_subscriber_recharge">/subscriber/recharge</a>
+
+## Description
+Adds a sum of money to the given account.
+
+## Methods
+ * POST
+
+## Accepts
+ * application/json
+ * application/x-www-form-urlencoded
+
+## Returns
+ * 204
+ * 400 (on invalid account_id or invalid arguments)
+
+## Required Arguments
+
+ * __account_id__: Integer > 0.
+ * __amount__: String, represents a float, like "12.65".
+ * __description__: String. A message giving additional information about this event.
+
+## Example (application/x-www-form-urlencoded)
+    $ curl -k -v -d "account_id=1&amount=12.33&description=here is some money" https://api.connexo.net/subscriber/recharge
+
+## Example (application/json)
+    $ curl -k -v -d@req.json -H "content-type: application/json" https://api.connexo.net/subscriber/recharge
+
+Where req.json is something like this:
+
+```json
+  {
+    "account_id": 1,
+    "amount": "12.33",
+    "description": "here is some money"
+  }
+```
+----
+# <a id="api_plan_list">/plan/list</a>
+
+## Description
+Returns the complete list of all plans.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+
+## Example
+    $ curl -k "https://api.connexo.net/plan/list"
+
+```json
+  [
+    {
+      "id": 1,
+      "name": "Regular",
+      "type": 0,
+      "dids": 1000,
+      "charge_incoming": 1,
+      "allow_incoming": 1,
+      "created": "2013-06-07T20:39:35-03:00"
+     }
+  ]
+```
+----
+# <a id="api_plan">/plan</a>
+
+ * [/plan](#api_plan)
+
+## Description
+Creates a plan.
+
+## Methods
+ * PUT
+
+## Accepts
+ * application/json
+ * application/x-www-form-urlencoded
+
+## Returns
+ * 201: Success operation.
+ * 409 (If the plan name already exists)
+
+### Headers
+ * **Location**: is returned with the url to access the resource.
+
+## Required Arguments
+
+ * __name__: Integer > 0.
+ * __type__: String, "postpaid" or "prepaid".
+ * __dids__: Integer > 0.
+
+## Example (application/x-www-form-urlencoded)
+    $ curl -k -d -vX PUT "name=some_plan&type=postpaid&dids=1&allow_incoming=true&charge_incoming=true" -vX PUT https://api.connexo.net/plan"
+
+## Example (application/json)
+    $ curl -k -X PUT -v -d@req.json -H "content-type: application/json" https://api.connexo.net/plan
+
+Result:
+
+```
+Location: https://api.connexo.net/plan/12
+{"id":12}
+```
+
+Where req.json is something like this:
+
+```json
+  {
+    "name": "Regular",
+    "allow_incoming": true,
+    "charge_incoming": true,
+    "dids": 3,
+    "type": "postpaid"
+  }
+```
+----
+# <a id="api_plan_id">/plan/:plan_id</a>
+
+## Description
+Returns the plan information, by id.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 404 (if the plan id does not exist).
+
+## Required Arguments
+
+ * __plan_id__: Integer > 0
+
+## Example
+    $ curl -k "https://api.connexo.net/plan/11"
+
+```json
+  {
+    "id": 1,
+    "name": "Regular",
+    "type": 0,
+    "dids": 1000,
+    "allow_incoming": 1,
+    "charge_incoming": 1,
+    "created": "2013-06-07T20:39:35-03:00"
+   }
+```
+----
+# <a id="api_stats_billing">/stats/billing</a>
+
+## Description
+
+Income vs cost report.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 400 (on invalid or missing arguments)
+
+## Required Arguments
+
+ * __start__: String, in the form "YYYY-MM-DD".
+ * __end__: String, in the form "YYYY-MM-DD".
+ * __granularity__: "daily" | "hourly"
+
+## Optional Arguments
+
+ * __type__: cost|income. If specified, the report will only contains the specified values.
+ * __tag__: String. If specified, the report will only contain this specific tag.
+ 
+## Example
+
+    $ curl -k "https://api.connexo.net/stats/billing? \
+      start=2013-06-15 \
+      &end=2013-06-20 \
+      &granularity=daily"
+
+```json
+[{
+  "name": "Daily income",
+  "pointStart": 1371254400,
+  "pointInterval": 86400,
+  "data": [0,0.01125,0,0,0,0.16875]
+}, {
+  "name": "Daily cost",
+  "pointStart": 1371254400,
+  "pointInterval": 86400,
+  "data": [0,0.0110,0,0,0,0.2]
+}]
+```
+
+----
+# <a id="api_stats_carrier_seconds">/stats/carrier_seconds</a>
+
+## Description
+
+Total number of seconds of **answered** calls through all the known carriers.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 400 (on invalid or missing arguments)
+
+## Required Arguments
+
+ * __start__: String, in the form "YYYY-MM-DD".
+ * __end__: String, in the form "YYYY-MM-DD".
+ * __granularity__: "daily" | "hourly"
+ 
+## Example
+
+    $ curl -k "https://api.connexo.net/stats/carrier_seconds? \
+      start=2013-06-15 \
+      &end=2013-06-20 \
+      &granularity=hourly"
+
+```json
+  [
+    {
+      "name": "Local",
+      "pointStart": 1356998400000,
+      "pointInterval": 3600000,
+      "data":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    },
+    {
+      "name": "Vitelity",
+      "pointStart": 1356998400000,
+      "pointInterval": 3600000,
+      "data":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    }
+  ]
+```
+
+----
+# <a id="api_stats_carrier_minutes">/stats/carrier_minutes</a>
+
+## Description
+
+Total number of minutes of **answered** calls through all the known carriers.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 400 (on invalid or missing arguments)
+
+## Required Arguments
+
+ * __start__: String, in the form "YYYY-MM-DD".
+ * __end__: String, in the form "YYYY-MM-DD".
+ * __granularity__: "daily" | "hourly"
+ 
+## Example
+
+    $ curl -k "https://api.connexo.net/stats/carrier_minutes? \
+      start=2013-06-15 \
+      &end=2013-06-20 \
+      &granularity=hourly"
+
+```json
+  [
+    {
+      "name": "Local",
+      "pointStart": 1356998400000,
+      "pointInterval": 3600000,
+      "data":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    },
+    {
+      "name": "Vitelity",
+      "pointStart": 1356998400000,
+      "pointInterval": 3600000,
+      "data":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    }
+  ]
+```
+
+----
+# <a id="api_stats_trunk_usage">/stats/trunk_usage</a>
+
+## Description
+
+By trunk type, returns how many channels were used. Trunk type is one of:
+ * internal
+ * subscriber
+ * carrier
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 400 (on invalid or missing arguments)
+
+## Required Arguments
+
+ * __start__: String, in the form "YYYY-MM-DD".
+ * __end__: String, in the form "YYYY-MM-DD".
+ * __granularity__: "daily" | "hourly"
+ 
+## Example
+
+    $ curl -k "https://api.connexo.net/stats/trunk_usage? \
+      start=2013-06-15 \
+      &end=2013-06-20 \
+      &granularity=hourly"
+
+```json
+[
+  {
+    "name": "internal",
+    "title": "internal trunk usage",
+    "pointStart": 1381363200000,
+    "pointInterval": 86400000,
+    "data": [0,0,0,7,0]
+  },
+  {
+    "name": "subscriber",
+    "title": "subscriber trunk usage",
+    "pointStart": 1381363200000,
+    "pointInterval": 86400000,
+    "data":[0,0,0,0,0]
+  },
+  {
+    "name": "carrier",
+    "title": "carrier trunk usage",
+    "pointStart": 1381363200000,
+    "pointInterval": 86400000,
+    "data": [0,0,0,2,0]
+  }
+]
+```
+----
+# <a id="api_stats_carrier_status">/stats/carrier_status</a>
+
+## Description
+
+Returns statistics about calls made using carriers, their status and driver_status.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 400 (on invalid or missing arguments)
+
+## Required Arguments
+
+ * __start__: String, in the form "YYYY-MM-DD".
+ * __end__: String, in the form "YYYY-MM-DD".
+ 
+## Example
+
+    $ curl -k "https://api.connexo.net/stats/carrier_status? \
+      start=2013-06-15 \
+      &end=2013-06-20"
+
+```json
+{
+  "status": [
+    ["error",1], 
+    ["finish",1071]
+  ],
+  "driver_status": [
+    ["invalid_number_format",0],
+    ["normal_temporary_failure",4],
+    ["call_rejected",0],
+    ["allotted_timeout",15],
+    ["incompatible_destination",0],
+    ["answer",704],
+    ["normal_clearing",0],
+    ["invalid_gateway",0],
+    ["invalidargs",0],
+    ["unallocated_number",0],
+    ["cancel",81],
+    ["error",0]
+  ]
+}
+```
+
+----
+# <a id="api_stats_driver_status_by_carrier">/stats/driver_status_by_carrier</a>
+
+## Description
+
+Returns statistics about driver statuses per carrier.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 400 (on invalid or missing arguments)
+
+## Required Arguments
+
+ * __start__: String, in the form "YYYY-MM-DD".
+ * __end__: String, in the form "YYYY-MM-DD".
+ * __carrier_id__: Integer
+ 
+## Example
+
+    $ curl -k "https://api.connexo.net/stats/driver_status_by_carrier? \
+      start=2013-06-15 \
+      &end=2013-06-20" \
+      &carrier_id=4
+
+```json
+{
+  "carrier": "Conexiant",
+  "series": [
+    ["invalid_number_format",0],
+    ["normal_temporary_failure",4],
+    ["call_rejected",0],
+    ["allotted_timeout",23],
+    ["incompatible_destination",0],
+    ["answer",834],
+    ["normal_clearing",0],
+    ["invalid_gateway",0],
+    ["simulated",0],
+    ["dontcall",2],
+    ["originator_cancel",230],
+    ["success",0],
+    ["early media",0],
+    ["invalidargs",0],
+    ["unallocated_number",0],
+    ["cancel",85],
+    ["error",0],
+    ["missing",0],
+    ["busy",35],
+    ["user_busy",0],
+    ["recovery_on_timer_expire",0],
+    ["no_user_response",0],
+    ["noanswer",48],
+    ["user_not_registered",0],
+  ]
+}
+```
+----
+# <a id="api_billing_period_close">/account/:account_id/billing_period/close</a>
+
+## Description
+Closes the current billing period, at the given date. **Also opens a new billing period starting at date_to**.
+
+## Methods
+ * POST
+
+## Accepts
+ * application/json
+ * application/x-www-form-urlencoded
+
+## Returns
+ * 204
+ * 404 (on unknown account_id)
+ * 400 (if the account does not have an open billing period)
+
+## Required Arguments
+
+ * __date_to__: String, in the form "YYYY-MM-DD".
+
+## Example (application/x-www-form-urlencoded)
+    $ curl -k -v -d "date_to=2013-02-28" https://api.connexo.net/account/4/billing_period/close
+
+## Example (application/json)
+    $ curl -k -v -d@req.json -H "content-type: application/json" https://api.connexo.net/account/4/billing_period/close
+
+Where req.json is something like this:
+
+```json
+  {
+    "date_to": "2013-02-28"
+  }
+```
