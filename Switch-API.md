@@ -1,0 +1,107 @@
+# Complete list
+
+ * [/version](#api_version)
+ * [/simulate](#api_simulate)
+ * [/cache](#api_cache)
+ * [/fsapi](#api_fs)
+ * [/fsapi/reload](#api_fs_reload)
+
+----
+
+# <a id="api_version">/version</a>
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+
+## Description
+Returns the version number of the server. 
+
+## Example
+    $ curl -k https://localhost:8085/version
+
+```json
+{
+  "version": "1.100"
+}
+```
+
+----
+
+# <a id="api_simulate">/simulate</a>
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+
+## Required Arguments
+
+ * __ani__: **E164** number. **MUST** be an existant DID in the system.
+ * __dnis__: Dialed number, as that particular subscriber would dial (i.e: probably *not* in E164).
+ * __length__: Duration in seconds for the simulated call.
+ 
+## Description
+Simulates a call, returning an array of json calls (1 per route found to terminate the call, see [[Call Json Format]]).
+
+## Example
+    $ curl -k "https://localhost:8085/simulate? \
+           "ani=12035551234 \
+           "&dnis=00154115551122 \
+           "&length=15"
+
+----
+
+# <a id="api_cache">/cache/[:cache_name]/[:command]</a>
+
+## Methods
+ * POST
+
+## Returns
+ * 204: The operation was successful.
+ * 400: When an unknown command or bad parameters are given
+ * 404: When an unknown cache is given
+
+## Description
+Manages the switch cache.
+
+**:cache_name** can also be **all**, to execute the command in all the caches.
+
+### Available commands
+ * flush
+
+## Example
+    $ curl -X POST -k https://localhost:8085/cache/all/flush
+
+----
+
+# <a id="api_fs">/fsapi</a>
+
+## Methods
+ * POST
+
+## Returns
+ * 200 
+ * 404
+
+## Description
+Used by FreeSwitch. No need to use this from your application.
+
+----
+# <a id="api_fs_reload">/fsapi/reload</a>
+
+## Methods
+ * POST
+
+## Returns
+ * 200 
+ * 500
+
+## Description
+Will issue to freeswitch:
+ * reloadacl
+ * reload mod_sofia
+
