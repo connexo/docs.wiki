@@ -32,6 +32,8 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
  - For **on net** calls, when the target did does not belong to an organization, the call will end with **did_without_organization**.
 
 ### Further checks
+ - For **on net** calls, any routes are picked up (any organization).
+ - For **off net** calls, only routes that belong to the subscriber organization are looked for.
  - All **off net** calls from trunks that don't belong to a subscriber or an internal trunk, are **denied** with the error **unknown_source_for_offnet_call**.
  - All calls where the subscriber can't be identified correctly, ends with error **unknown_source_for_offnet_call**.
  - If the call is **on net**, but the destination did is not assigned to a trunk, the call ends with **cant_route_to_local_unallocated_did**.
