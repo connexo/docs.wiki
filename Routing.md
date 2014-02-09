@@ -8,6 +8,7 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
  - New call in a trunk.
  - The name of the trunk is used to find a trunk in the system.
  - If none is found, the call ends with error **unknown_incoming_trunk**.
+ - If the trunk does not belong to an organization, the call ends with error **trunk_without_organization**.
  - If the trunk belongs to a disabled carrier, the call ends with error **carrier_disabled** (since [#79](https://github.com/vip2phone/switch/issues/79)).
 
 ### Number translation
