@@ -21,6 +21,7 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
 
 ### Client identification
  - If the call is from a subscriber, and the subscriber belongs to an organization different than from the did's organization, the call ends with error **invalid_did_organization**.
+ - If the call is from a subscriber, and the routing plan chosen belongs to an organization different than from the subscriber's organization, the call ends with error **invalid_routing_plan_organization**.
  - If the trunk belongs to a client, the ani in e164 format is used to search for a did in the system:
   - The call ends with error **client_using_unknown_did** if none is found.
   - If a did is found, but it's owned by a different subscriber, the call ends with **ani_in_wrong_trunk**.
