@@ -115,8 +115,7 @@ Returns the complete list of all the accounts known for the given subscriber.
 
 ## Returns
  * 200
- * 404 (on unknown subcriber_id)
- * 400 (on invalid subscriber_id)
+ * 404 (on unknown or invalid subcriber_id)
 
 ## Required Arguments
 
