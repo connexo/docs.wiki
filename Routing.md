@@ -7,6 +7,10 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
 ### Trunk recognition
  - New call in a trunk.
  - The name of the trunk is used to find a trunk in the system.
+ - Since [#165](https://github.com/vip2phone/switch/issues/165), a trunk is first looked up by ip:
+  - If one is found, that trunk is chosen.
+  - If multiple are found, all dialrules are applied to get a destination DID. When a valid DID is found in the database, that organization_id is picked up, and that trunk is selected.
+  - If none is found, then the trunk name is looked up.
  - If none is found, the call ends with error **unknown_incoming_trunk**.
  - If the trunk does not belong to an organization, the call ends with error **trunk_without_organization**.
  - If the trunk belongs to a disabled carrier, the call ends with error **carrier_disabled** (since [#79](https://github.com/vip2phone/switch/issues/79)).
