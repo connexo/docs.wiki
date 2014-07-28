@@ -22,4 +22,5 @@ no_funds                              | 402      | OUTGOING_CALL_BARRED
 no_tariff                             | 403      | OUTGOING_CALL_BARRED
 carrier_disabled                      | 603      | CALL_REJECTED
 unknown                               | 500      | NORMAL_CIRCUIT_CONGESTION
+no_matching_codecs                    | 488      | INCOMPATIBLE_DESTINATION
 ~~~
