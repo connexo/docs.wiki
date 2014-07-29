@@ -23,4 +23,8 @@ no_tariff                             | 403      | OUTGOING_CALL_BARRED
 carrier_disabled                      | 603      | CALL_REJECTED
 unknown                               | 500      | NORMAL_CIRCUIT_CONGESTION
 no_matching_codecs                    | 488      | INCOMPATIBLE_DESTINATION
+org_src_channels_exceeded             | 403      | OUTGOING_CALL_BARRED
+org_dst_channels_exceeded             | 403      | INCOMING_CALL_BARRED
+subscriber_src_channels_exceeded      | 403      | OUTGOING_CALL_BARRED
+subscriber_dst_channels_exceeded      | 403      | INCOMING_CALL_BARRED
 ~~~
