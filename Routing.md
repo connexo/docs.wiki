@@ -9,6 +9,7 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
   - If multiple are found, all dialrules are applied to get a destination DID. When a valid DID is found in the database, that organization_id is picked up, and that trunk is selected.
   - If none is found, then the trunk name is looked up.
  - If none is found, the call ends with error **unknown_incoming_trunk**.
+ - If multiple matching trunks are found (this should *never* happen), the call ends with error **too_many_matching_trunks**.
  - If the trunk does not belong to an organization, the call ends with error **trunk_without_organization**.
  - If the trunk belongs to a disabled carrier, the call ends with error **carrier_disabled** (since [#79](https://github.com/vip2phone/switch/issues/79)).
  - If the trunk belongs to a carrier other than **local**, and the carrier's organization is different from the trunk's organization, the call ends with error **invalid_carrier_organization**.
