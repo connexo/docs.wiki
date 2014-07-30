@@ -10,8 +10,7 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
   - If none is found, then the trunk name is looked up.
  - If none is found, the call ends with error **unknown_incoming_trunk**.
  - If multiple matching trunks are found (this should *never* happen), the call ends with error **too_many_matching_trunks**.
- - If the trunk does not belong to an organization, the call ends with error **trunk_without_organization**.
- - If the trunk belongs to a disabled carrier, the call ends with error **carrier_disabled** (since [#79](https://github.com/vip2phone/switch/issues/79)).
+ - If the trunk belongs to a disabled carrier, the call ends with error **carrier_disabled** (since [#79](https://github.com/connexo/switch/issues/79)).
  - If the trunk belongs to a carrier other than **local**, and the carrier's organization is different from the trunk's organization, the call ends with error **invalid_carrier_organization**.
  - If the trunk's organization does not exist, the call ends with error **unknown_source_organization**.
  - If the call is from a subscriber, and the trunk belongs to an organization different than from the subscriber's organization, the call ends with error **invalid_subscriber_organization**.
