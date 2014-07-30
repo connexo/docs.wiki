@@ -31,4 +31,6 @@ organization_src_disabled             | 403      | OUTGOING_CALL_BARRED
 organization_dst_disabled             | 403      | INCOMING_CALL_BARRED
 account_src_disabled                  | 403      | OUTGOING_CALL_BARRED
 account_dst_disabled                  | 403      | INCOMING_CALL_BARRED
+subscriber_src_disabled               | 403      | OUTGOING_CALL_BARRED
+subscriber_dst_disabled               | 403      | INCOMING_CALL_BARRED
 ~~~
