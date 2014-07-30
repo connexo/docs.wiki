@@ -41,8 +41,6 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
  - If the call is **on net**, but the destination did is not assigned to a trunk, the call ends with **cant_route_to_local_unallocated_did**.
  - For **off net** calls, routes are selected based on the routing plan of the originating did. See [Below](#selecting routes) for the details.
 
-See [[Whitelists and Blacklists]]
-
 ## Error-To-Hangup-Causes
 See [[Hangup Causes]].
 
