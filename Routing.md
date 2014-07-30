@@ -1,7 +1,4 @@
 # Routing workflow
-This is done by [the switch_route module](https://github.com/vip2phone/switch/blob/master/apps/switch/src/switch_route.erl) module.
-
-## How it works
 Here's a brief description of the first steps in a call lifecycle. The term **trunk** is used intensively here, so you might want to also read the [[Trunks]] wiki entry.
 
 ### Trunk recognition
