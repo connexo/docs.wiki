@@ -46,10 +46,10 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
  - If the target subscriber of the call is disabled, the call ends with **subscriber_dst_disabled**.
  - If the source account of the call is disabled, the call ends with **account_src_disabled**.
  - If the target account of the call is disabled, the call ends with **account_dst_disabled**.
- - If the source organization of the call has exceeded the number of channels for its license, the call ends with **org_src_channels_exceeded**.
- - If the target organization of the call has exceeded the number of channels for its license, the call ends with **org_dst_channels_exceeded**.
- - If the source subscriber of the call has exceeded the number of channels for its license, the call ends with **subscriber_src_channels_exceeded**.
- - If the target subscriber of the call has exceeded the number of channels for its license, the call ends with **subscriber_dst_channels_exceeded**.
+ - If the source organization of the call has exceeded the number of calls for its license, the call ends with **org_src_calls_exceeded**.
+ - If the target organization of the call has exceeded the number of calls for its license, the call ends with **org_dst_calls_exceeded**.
+ - If the source subscriber of the call has exceeded the number of calls for its license, the call ends with **subscriber_src_calls_exceeded**.
+ - If the target subscriber of the call has exceeded the number of calls for its license, the call ends with **subscriber_dst_calls_exceeded**.
 
 ## Error-To-Hangup-Causes
 See [[Hangup Causes]].
