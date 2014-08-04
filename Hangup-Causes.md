@@ -4,9 +4,8 @@ Used in [#51](https://github.com/vip2phone/switch/issues/51)
 
 For background on what's behind all of these errors, see [[Routing]].
 
-~~~
-error                                 | sip code | Q850
----------------------------------------------------------------------------
+|error                                | sip code | Q850|
+--------------------------------------|----------|-------------------------
 incoming_calls_not_allowed_for_client | 403      | INCOMING_CALL_BARRED
 unknown_incoming_trunk                | 580      | CHANNEL_UNACCEPTABLE
 cant_translate_incoming_ani           | 484      | INVALID_NUMBER_FORMAT
@@ -33,4 +32,3 @@ account_src_disabled                  | 403      | OUTGOING_CALL_BARRED
 account_dst_disabled                  | 403      | INCOMING_CALL_BARRED
 subscriber_src_disabled               | 403      | OUTGOING_CALL_BARRED
 subscriber_dst_disabled               | 403      | INCOMING_CALL_BARRED
-~~~
