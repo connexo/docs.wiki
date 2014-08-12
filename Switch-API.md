@@ -20,6 +20,11 @@ Where **AUTHSTRING** is a base64 of a string composed like this:
 ```
 key:secret
 ```
+
+Trying it with curl: Use the **-uKEY:SECRET** switch, like:
+```
+$ curl -vXGET http://localhost:8086/api/subscriber/list -u4084451d8994f7cb1cafa39eebaae1ea:80013271e873343a6bff7893508e6c700
+```
 ----
 
 # <a id="api_version">/version</a>
