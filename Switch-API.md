@@ -1,11 +1,25 @@
 # Complete list
 
+ * [Authentication](#Authentication)
  * [/version](#api_version)
  * [/simulate](#api_simulate)
  * [/cache](#api_cache)
  * [/fsapi](#api_fs)
  * [/fsapi/reload](#api_fs_reload)
 
+----
+# <a id="Authentication">Authentication</a>
+
+[Basic HTTP Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) is supported. To use it, you have to acquire an API key from the backend or frontend interfaces. Then, for each HTTP request sent to the API, include a header like the following:
+
+```
+Authorization: Basic AUTHSTRING
+```
+
+Where **AUTHSTRING** is a base64 of a string composed like this:
+```
+key:secret
+```
 ----
 
 # <a id="api_version">/version</a>
