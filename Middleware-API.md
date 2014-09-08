@@ -2,8 +2,8 @@
 
 All entry points are relative to **/api**:
 
- * [/version](#api_version)
- * [/simulate](#api_simulate)
+ * [/version](#version)
+ * [/simulate](#simulate)
  * [/subscriber/list](#api_subscriber_list)
  * [/subscriber/:subscriber_id/accounts](#api_subscriber_accounts)
  * [/subscriber/recharge](#api_subscriber_recharge)
