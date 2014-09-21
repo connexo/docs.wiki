@@ -593,7 +593,7 @@ Returns statistics about driver statuses per carrier.
 }
 ```
 ----
-# <a id="api_billing_period_close">/account/:account_id/billing_period/close</a>
+# <a id="#api_billing_period_close">/account/:account_id/billing_period/close</a>
 
 ## Description
 Closes the current billing period, at the given date. **Also opens a new billing period starting at date_to**.
