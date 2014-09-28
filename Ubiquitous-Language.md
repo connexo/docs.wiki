@@ -35,5 +35,3 @@ Below the domain language is defined and explained. We **should all** get used t
 * **Route Category**:
 
 * **Destination**:
-
-* **Destination List**:
