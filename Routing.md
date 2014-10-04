@@ -3,6 +3,7 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
 
 ### Trunk recognition
  - New call in a trunk.
+ - Since [#229] Only trunks with `incoming=true` are considered when analyzing an incoming call.
  - The name of the trunk is used to find a trunk in the system.
  - Since [#165](https://github.com/vip2phone/switch/issues/165), a trunk is first looked up by ip:
   - If one is found, that trunk is chosen.
