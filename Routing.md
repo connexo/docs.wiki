@@ -4,7 +4,6 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
 ### Trunk recognition
  - New call in a trunk.
  - Since [#226](https://github.com/vip2phone/switch/issues/226) The following characters are stripped from the ani and dnis:
-  - `,`
   - `+`
   - `(`
   - `)`
