@@ -68,7 +68,7 @@ See [[Hangup Causes]].
 
 ### The Routing Plan
 
-Every DID is assigned a routing plan. A routing plan is just a sorted collection of route categories. Route categories are basically *tags*, used to group routes. A route plan usually looks like this
+Every DID is assigned a routing plan. A routing plan is just a sorted collection of route categories. Route categories are basically *tags*, used to group routes (carriers and/or trunks, since [#228](https://github.com/connexo/switch/issues/228)). A route plan usually looks like this
 
     premium - normal - low
 
