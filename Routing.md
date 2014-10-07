@@ -11,12 +11,12 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
   - `-`
   - `.`
  - Since [#229](https://github.com/vip2phone/switch/issues/229) Only trunks with `incoming=true` are considered when analyzing an incoming call.
- - The name of the trunk is used to find a trunk in the system.
- - Since [#165](https://github.com/vip2phone/switch/issues/165), a trunk is first looked up by ip:
-  - If one is found, that trunk is chosen.
-  - If multiple are found, all dialrules are applied to get a destination DID. When a valid DID is found in the database, that organization_id is picked up, and that trunk is selected.
-  - If none is found, then the trunk name is looked up.
- - If none is found, the call ends with error **unknown_incoming_trunk**.
+ - Since [#165](https://github.com/vip2phone/switch/issues/165), trunks are first looked up by ip:
+  - <s>If one is found, that trunk is chosen.</s>
+  - Local trunks are automatically chosen as candidates.
+  - If multiple trunks (non-local) are found, all dialrules are applied to get a destination DID **with the same organization** as the trunk. When a valid DID is found in the database, that trunk is selected.
+ - If no trunks are found after this first filter, then trunks are looked up by name.
+ - If none are found, the call ends with error **unknown_incoming_trunk**.
  - If multiple matching trunks are found (this should *never* happen), the call ends with error **too_many_matching_trunks**.
  - If the trunk belongs to a disabled carrier, the call ends with error **carrier_disabled** (since [#79](https://github.com/connexo/switch/issues/79)).
  - If the trunk belongs to a carrier other than **local**, and the carrier's organization is different from the trunk's organization, the call ends with error **invalid_carrier_organization**.
@@ -24,10 +24,10 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
  - If the call is from a subscriber, and the trunk belongs to an organization different than from the subscriber's organization, the call ends with error **invalid_subscriber_organization**.
 
 ### Number translation
- - If found, the incoming dialrules of the trunk (ani) are used to translate the ani to E164.
+ - The incoming dialrules of the trunk (ani) are used to translate the ani to E164.
  - If the ani can't be translated to E164, the call ends with error **cant_translate_incoming_ani**
- - If found, the incomig dialrules of the trunk (dnis) are used to translate the dnis to E164.
- - If the dnis can't be translated to E164, the call ends with error **cant_translate_incoming_dnis**
+ - The incomig dialrules of the trunk (dnis) are used to translate the dnis to E164.
+ - <s>If the dnis can't be translated to E164, the call ends with error **cant_translate_incoming_dnis**</s>
 
 ### Client identification
  - If the call is from a subscriber, and the subscriber belongs to an organization different than from the did's organization, the call ends with error **invalid_did_organization**.
@@ -44,7 +44,7 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
 ### Further checks
  - For **on net** calls, any routes are picked up (any organization).
  - For **off net** calls, only routes that belong to the subscriber organization are looked for.
- - All **off net** calls from trunks that don't belong to a subscriber or an internal trunk, are **denied** with the error **unknown_source_for_offnet_call**.
+ - <s>All **off net** calls from trunks that don't belong to a subscriber or an internal trunk, are **denied** with the error **unknown_source_for_offnet_call**.</s>
  - All calls where the subscriber can't be identified correctly, ends with error **unknown_source_for_offnet_call**.
  - If the call is **on net**, but the destination did is not assigned to a trunk, the call ends with **cant_route_to_local_unallocated_did**.
  - For **off net** calls, routes are selected based on the routing plan of the originating did. See [Below](#selecting routes) for the details.
