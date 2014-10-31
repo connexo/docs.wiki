@@ -14,6 +14,7 @@ cant_translate_incoming_dnis          | 484      | INVALID_NUMBER_FORMAT
 ani_in_wrong_trunk                    | 580      | CHANNEL_UNACCEPTABLE
 cant_translate_dnis_by_numplan        | 484      | INVALID_NUMBER_FORMAT
 cant_route_to_local_unallocated_did   | 404      | UNALLOCATED_NUMBER
+unallocated_number                    | 404      | UNALLOCATED_NUMBER
 unknown_source_for_offnet_call        | 580      | CALL_REJECTED
 <s>unknown_tariff_for_incoming_call</s>      | <s>403</s>      | <s>INCOMING_CALL_BARRED</s>
 no_routes                             | 404      | NO_ROUTE_DESTINATION
