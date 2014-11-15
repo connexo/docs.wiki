@@ -8,7 +8,7 @@
  * [/fsapi/reload](#api_fs_reload)
 
 ----
-# <a id="Authentication">Authentication</a>
+# <a name="Authentication"></a>Authentication
 
 [Basic HTTP Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) is supported. To use it, you have to acquire an API key from the backend or frontend interfaces. Then, for each HTTP request sent to the API, include a header like the following:
 
@@ -27,7 +27,7 @@ $ curl -vXGET https://api.connexo.net/subscriber/list -u4084451d8994f7cb1cafa39e
 ```
 ----
 
-# <a id="api_version">/version</a>
+# <a name="api_version"></a>/version
 
 ## Methods
  * GET
@@ -49,7 +49,7 @@ Returns the version number of the server.
 
 ----
 
-# <a id="api_simulate">/simulate</a>
+# <a name="api_simulate"></a>/simulate
 
 ## Methods
  * GET
@@ -62,7 +62,8 @@ Returns the version number of the server.
  * __ani__: **E164** number. **MUST** be an existant DID in the system.
  * __dnis__: Dialed number, as that particular subscriber would dial (i.e: probably *not* in E164).
  * __length__: Duration in seconds for the simulated call.
- 
+ * __trunk__: Trunk ID.
+
 ## Description
 Simulates a call, returning an array of json calls (1 per route found to terminate the call, see [[Call Json Format]]).
 
@@ -74,7 +75,7 @@ Simulates a call, returning an array of json calls (1 per route found to termina
 
 ----
 
-# <a id="api_cache">/cache/[:cache_name]/[:command]</a>
+# <a name="api_cache"></a>/cache/[:cache_name]/[:command]
 
 ## Methods
  * POST
@@ -97,7 +98,7 @@ Manages the switch cache.
 
 ----
 
-# <a id="api_fs">/fsapi</a>
+# <a name="api_fs"></a>/fsapi
 
 ## Methods
  * POST
@@ -110,7 +111,7 @@ Manages the switch cache.
 Used by FreeSwitch. No need to use this from your application.
 
 ----
-# <a id="api_fs_reload">/fsapi/reload</a>
+# <a name="api_fs_reload"></a>/fsapi/reload
 
 ## Methods
  * POST
