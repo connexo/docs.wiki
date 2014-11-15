@@ -57,7 +57,7 @@ Returns the version number of the middleware and the switch.
 In case of errors communicating with the switch, the **switch_version** field is "error"
 
 ----
-# <a id="api_simulate">/simulate</a>
+# <a id="#api_simulate">/simulate</a>
 
 ## Description
 Simulates a call, returning an array of json calls (1 per route found to terminate the call, see the [Call Json Format](https://github.com/vip2phone/switch/wiki/Call-Json-Format)).
@@ -81,7 +81,7 @@ Simulates a call, returning an array of json calls (1 per route found to termina
            "&to=00154115551122 \
            "&call_length=15"
 ----
-# <a id="api_subscriber_list">/subscriber/list</a>
+# <a id="#api_subscriber_list">/subscriber/list</a>
 
 ## Description
 Returns the complete list of all subscribers.
@@ -141,7 +141,7 @@ Returns the complete list of all subscribers.
   ]
 ```
 ----
-# <a id="api_subscriber_accounts">/subscriber/:subscriber_id/accounts</a>
+# <a id="#api_subscriber_accounts">/subscriber/:subscriber_id/accounts</a>
 
 ## Description
 Returns the complete list of all the accounts known for the given subscriber.
@@ -184,7 +184,7 @@ Returns the complete list of all the accounts known for the given subscriber.
   ]
 ```
 ----
-# <a id="api_subscriber_recharge">/subscriber/recharge</a>
+# <a id="#api_subscriber_recharge">/subscriber/recharge</a>
 
 ## Description
 Adds a sum of money to the given account.
@@ -222,7 +222,7 @@ Where req.json is something like this:
   }
 ```
 ----
-# <a id="api_plan_list">/plan/list</a>
+# <a id="#api_plan_list">/plan/list</a>
 
 ## Description
 Returns the complete list of all plans.
@@ -250,7 +250,7 @@ Returns the complete list of all plans.
   ]
 ```
 ----
-# <a id="api_plan">/plan</a>
+# <a id="#api_plan">/plan</a>
 
  * [/plan](#api_plan)
 
@@ -302,7 +302,7 @@ Where req.json is something like this:
   }
 ```
 ----
-# <a id="api_plan_id">/plan/:plan_id</a>
+# <a id="#api_plan_id">/plan/:plan_id</a>
 
 ## Description
 Returns the plan information, by id.
@@ -333,7 +333,7 @@ Returns the plan information, by id.
    }
 ```
 ----
-# <a id="api_stats_billing">/stats/billing</a>
+# <a id="#api_stats_billing">/stats/billing</a>
 
 ## Description
 
@@ -379,7 +379,7 @@ Income vs cost report.
 ```
 
 ----
-# <a id="api_stats_carrier_seconds">/stats/carrier_seconds</a>
+# <a id="#api_stats_carrier_seconds">/stats/carrier_seconds</a>
 
 ## Description
 
@@ -423,7 +423,7 @@ Total number of seconds of **answered** calls through all the known carriers.
 ```
 
 ----
-# <a id="api_stats_carrier_minutes">/stats/carrier_minutes</a>
+# <a id="#api_stats_carrier_minutes">/stats/carrier_minutes</a>
 
 ## Description
 
@@ -467,7 +467,7 @@ Total number of minutes of **answered** calls through all the known carriers.
 ```
 
 ----
-# <a id="api_stats_trunk_usage">/stats/trunk_usage</a>
+# <a id="#api_stats_trunk_usage">/stats/trunk_usage</a>
 
 ## Description
 
@@ -522,7 +522,7 @@ By trunk type, returns how many channels were used. Trunk type is one of:
 ]
 ```
 ----
-# <a id="api_stats_carrier_status">/stats/carrier_status</a>
+# <a id="#api_stats_carrier_status">/stats/carrier_status</a>
 
 ## Description
 
@@ -570,7 +570,7 @@ Returns statistics about calls made using carriers, their status and driver_stat
 ```
 
 ----
-# <a id="api_stats_driver_status_by_carrier">/stats/driver_status_by_carrier</a>
+# <a id="#api_stats_driver_status_by_carrier">/stats/driver_status_by_carrier</a>
 
 ## Description
 
