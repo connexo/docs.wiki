@@ -32,7 +32,7 @@ Very often (precisely when generic errors can be returned), the API will return 
 ```
 Be prepared for those messages!
 
-# <a name="#api_version"></a>/version
+# <a name="api_version"></a>/version
 
 ## Description
 Returns the version number of the middleware and the switch. 
@@ -57,7 +57,7 @@ Returns the version number of the middleware and the switch.
 In case of errors communicating with the switch, the **switch_version** field is "error"
 
 ----
-# <a name="#api_simulate"></a>/simulate
+# <a name="api_simulate"></a>/simulate
 
 ## Description
 Simulates a call, returning an array of json calls (1 per route found to terminate the call, see the [Call Json Format](https://github.com/vip2phone/switch/wiki/Call-Json-Format)).
@@ -81,7 +81,7 @@ Simulates a call, returning an array of json calls (1 per route found to termina
            "&to=00154115551122 \
            "&call_length=15"
 ----
-# <a name="#api_subscriber_list"></a>/subscriber/list
+# <a name="api_subscriber_list"></a>/subscriber/list
 
 ## Description
 Returns the complete list of all subscribers.
@@ -141,7 +141,7 @@ Returns the complete list of all subscribers.
   ]
 ```
 ----
-# <a name="#api_subscriber_accounts"></a>/subscriber/:subscriber_id/accounts
+# <a name="api_subscriber_accounts"></a>/subscriber/:subscriber_id/accounts
 
 ## Description
 Returns the complete list of all the accounts known for the given subscriber.
@@ -184,7 +184,7 @@ Returns the complete list of all the accounts known for the given subscriber.
   ]
 ```
 ----
-# <a name="#api_subscriber_recharge"></a>/subscriber/recharge
+# <a name="api_subscriber_recharge"></a>/subscriber/recharge
 
 ## Description
 Adds a sum of money to the given account.
@@ -222,7 +222,7 @@ Where req.json is something like this:
   }
 ```
 ----
-# <a name="#api_plan_list"></a>/plan/list
+# <a name="api_plan_list"></a>/plan/list
 
 ## Description
 Returns the complete list of all plans.
@@ -250,7 +250,7 @@ Returns the complete list of all plans.
   ]
 ```
 ----
-# <a name="#api_plan"></a>/plan
+# <a name="api_plan"></a>/plan
 
  * [/plan](#api_plan)
 
@@ -302,7 +302,7 @@ Where req.json is something like this:
   }
 ```
 ----
-# <a name="#api_plan_id"></a>/plan/:plan_id
+# <a name="api_plan_id"></a>/plan/:plan_id
 
 ## Description
 Returns the plan information, by id.
@@ -333,7 +333,7 @@ Returns the plan information, by id.
    }
 ```
 ----
-# <a name="#api_stats_billing"></a>/stats/billing
+# <a name="api_stats_billing"></a>/stats/billing
 
 ## Description
 
@@ -379,7 +379,7 @@ Income vs cost report.
 ```
 
 ----
-# <a name="#api_stats_carrier_seconds"></a>/stats/carrier_seconds
+# <a name="api_stats_carrier_seconds"></a>/stats/carrier_seconds
 
 ## Description
 
@@ -423,7 +423,7 @@ Total number of seconds of **answered** calls through all the known carriers.
 ```
 
 ----
-# <a name="#api_stats_carrier_minutes"></a>/stats/carrier_minutes
+# <a name="api_stats_carrier_minutes"></a>/stats/carrier_minutes
 
 ## Description
 
@@ -467,7 +467,7 @@ Total number of minutes of **answered** calls through all the known carriers.
 ```
 
 ----
-# <a name="#api_stats_trunk_usage"></a>/stats/trunk_usage
+# <a name="api_stats_trunk_usage"></a>/stats/trunk_usage
 
 ## Description
 
@@ -522,7 +522,7 @@ By trunk type, returns how many channels were used. Trunk type is one of:
 ]
 ```
 ----
-# <a name="#api_stats_carrier_status"></a>/stats/carrier_status
+# <a name="api_stats_carrier_status"></a>/stats/carrier_status
 
 ## Description
 
@@ -570,7 +570,7 @@ Returns statistics about calls made using carriers, their status and driver_stat
 ```
 
 ----
-# <a name="#api_stats_driver_status_by_carrier"></a>/stats/driver_status_by_carrier
+# <a name="api_stats_driver_status_by_carrier"></a>/stats/driver_status_by_carrier
 
 ## Description
 
@@ -628,7 +628,7 @@ Returns statistics about driver statuses per carrier.
 }
 ```
 ----
-# <a name="#api_billing_period_close"></a>/account/:account_id/billing_period/close
+# <a name="api_billing_period_close"></a>/account/:account_id/billing_period/close
 
 ## Description
 Closes the current billing period, at the given date. **Also opens a new billing period starting at date_to**.
