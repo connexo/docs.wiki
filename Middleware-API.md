@@ -32,7 +32,7 @@ Very often (precisely when generic errors can be returned), the API will return 
 ```
 Be prepared for those messages!
 
-# <a id="api_version">/version</a>
+# <a id="#api_version">/version</a>
 
 ## Description
 Returns the version number of the middleware and the switch. 
