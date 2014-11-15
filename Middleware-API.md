@@ -89,6 +89,10 @@ Returns the complete list of all subscribers.
 ## Methods
  * GET
 
+## Optional Arguments
+
+ * __include_accounts__: No values. If present, will also return the info for the accounts for each subscriber.
+
 ## Returns
  * 200
 
@@ -102,6 +106,37 @@ Returns the complete list of all subscribers.
       "name": "Vip2Phone",
       "contact_name": "",
       "created": "2013-05-29T09:40:59-03:00"
+    }
+  ]
+```
+
+## Example with accounts
+    $ curl -k "https://api.connexo.net/subscriber/list?include_accounts"
+
+```json
+  [
+    {
+      "id": 1,
+      "name": "Vip2Phone",
+      "contact_name": "",
+      "created": "2013-05-29T09:40:59-03:00",
+      "accounts": [
+        {
+          "id": 6,
+          "funds": "100.0",
+          "credit": "0.0",
+          "subscriber_id": 1,
+          "plan_id": 5,
+          "postpaid": false,
+          "description": "",
+          "created": "2014-10-07T13:36:07Z",
+          "billing_period": null,
+          "settings": {
+            
+          },
+          "enabled": true
+        }
+      ]
     }
   ]
 ```
