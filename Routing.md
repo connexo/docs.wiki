@@ -2,7 +2,8 @@
 Here's a brief description of the first steps in a call lifecycle. The term **trunk** is used intensively here, so you might want to also read the [[Trunks]] wiki entry.
 
 ### Trunk recognition
- - New call in a trunk.
+ - New call from a trunk to the given endpoint. The endpoint determines the organization.
+ - If the endpoint does not belong to an organization, the call ends with error **unknown_source_organization**.
  - Since [#226](https://github.com/vip2phone/switch/issues/226) The following characters are stripped from the ani and dnis:
   - `+`
   - `(`
@@ -20,7 +21,6 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
  - If multiple matching trunks are found (this should *never* happen), the call ends with error **too_many_matching_trunks**.
  - If the trunk belongs to a disabled carrier, the call ends with error **carrier_disabled** (since [#79](https://github.com/connexo/switch/issues/79)).
  - If the trunk belongs to a carrier other than **local**, and the carrier's organization is different from the trunk's organization, the call ends with error **invalid_carrier_organization**.
- - If the trunk's organization does not exist, the call ends with error **unknown_source_organization**.
  - If the call is from a subscriber, and the trunk belongs to an organization different than from the subscriber's organization, the call ends with error **invalid_subscriber_organization**.
 
 ### Number translation
