@@ -39,6 +39,7 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
  - If the dnis can't be translated to E164, the call ends with error **cant_translate_dnis_by_numplan**.
  - For **on net** calls, the plan assigned to the target dnis will be checked to know if it allows incoming calls, if not, the call ends with **incoming_calls_not_allowed_for_client**.
  - <s>For **on net** calls, when an incoming call should be charged but there's no tariff for that specific combination of ani/dnis, the call ends with **unknown_tariff_for_incoming_call**.</s> (See [#245](https://github.com/connexo/switch/issues/245)).
+ - If there's no tariff to charge an outgoing call, the clal ends with **unknown_tariff_for_outgoing_call**.
  - For **on net** calls, when the target subscriber and the target did have different organizations, the call will end with **invalid_organization_for_target_did**.
 
 ### Further checks
