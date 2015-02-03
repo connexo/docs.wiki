@@ -5,7 +5,7 @@
  * [/simulate](#api_simulate)
  * [/cache](#api_cache)
  * [/fsapi](#api_fs)
- * [/fsapi/reload](#api_fs_reload)
+ * [/fsapi/reload/:organization_id](#api_fs_reload)
 
 ----
 # <a name="Authentication"></a>Authentication
@@ -111,7 +111,7 @@ Manages the switch cache.
 Used by FreeSwitch. No need to use this from your application.
 
 ----
-# <a name="api_fs_reload"></a>/fsapi/reload
+# <a name="api_fs_reload"></a>/fsapi/reload/:organization_id
 
 ## Methods
  * POST
@@ -122,6 +122,7 @@ Used by FreeSwitch. No need to use this from your application.
 
 ## Description
 Will issue to freeswitch:
+ * reloadxml
  * reloadacl
- * reload mod_sofia
+ * sofia profile <profile_name> rescan
 
