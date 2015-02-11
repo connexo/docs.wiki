@@ -29,6 +29,10 @@ Here's a brief description of the first steps in a call lifecycle. The term **tr
  - The incomig dialrules of the trunk (dnis) are used to translate the dnis to E164.
  - <s>If the dnis can't be translated to E164, the call ends with error **cant_translate_incoming_dnis**</s>
 
+### Call Barring
+ - If the call is from a subscriber and the E164 number is in one of the call barring lists of the subscriber, the call ends with error **destination_not_allowed**.
+ - If the call is from a subscriber and the E164 number is in one of the call barring lists of the trunk, the call ends with error **destination_not_allowed**.
+
 ### Client identification
  - If the call is from a subscriber, and the subscriber belongs to an organization different than from the did's organization, the call ends with error **invalid_did_organization**.
  - If the call is from a subscriber, and the routing plan chosen belongs to an organization different than from the subscriber's organization, the call ends with error **invalid_routing_plan_organization**.
