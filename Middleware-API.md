@@ -7,7 +7,6 @@ All entry points are relative to **/api**:
  * [/subscriber/list](#api_subscriber_list)
  * [/subscriber/:subscriber_id/accounts](#api_subscriber_accounts)
  * [/subscriber/recharge](#api_subscriber_recharge)
- * [/:account_id/billing_period/close](#api_billing_period_close)
  * [/plan/list](#api_plan_list)
  * [/plan](#api_plan)
  * [/plan/:plan_id](#api_plan_id)
@@ -130,7 +129,6 @@ Returns the complete list of all subscribers.
           "postpaid": false,
           "description": "",
           "created": "2014-10-07T13:36:07Z",
-          "billing_period": null,
           "settings": {
             
           },
@@ -169,16 +167,7 @@ Returns the complete list of all the accounts known for the given subscriber.
       "subscriber_id": 1,
       "plan_id": 1,
       "postpaid": true,
-      "description": "account description",
-      "billing_period": {
-        "from": "2013-01-01",
-        "to": null
-      },
-      "settings": {
-        "postpaid": {
-          "billing_day": "month:1"
-        }
-      },
+      "description": "account description"
       "created": "2013-05-29T09:40:59-03:00"
     }
   ]
@@ -626,39 +615,4 @@ Returns statistics about driver statuses per carrier.
     ["user_not_registered",0],
   ]
 }
-```
-----
-# <a name="api_billing_period_close"></a>/account/:account_id/billing_period/close
-
-## Description
-Closes the current billing period, at the given date. **Also opens a new billing period starting at date_to**.
-
-## Methods
- * POST
-
-## Accepts
- * application/json
- * application/x-www-form-urlencoded
-
-## Returns
- * 204
- * 404 (on unknown account_id)
- * 400 (if the account does not have an open billing period)
-
-## Required Arguments
-
- * __date_to__: String, in the form "YYYY-MM-DD".
-
-## Example (application/x-www-form-urlencoded)
-    $ curl -k -v -d "date_to=2013-02-28" https://api.connexo.net/account/4/billing_period/close
-
-## Example (application/json)
-    $ curl -k -v -d@req.json -H "content-type: application/json" https://api.connexo.net/account/4/billing_period/close
-
-Where req.json is something like this:
-
-```json
-  {
-    "date_to": "2013-02-28"
-  }
 ```
