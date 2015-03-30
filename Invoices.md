@@ -7,7 +7,7 @@ A job called [invoicing](https://github.com/connexo/switch_tools/tree/master/src
 
 * If send_billing_alerts organization flag is ON, an email will be sent to the organization with the list of subscribers that receive an invoice.  
 
-* If invoice_automation organization flag is ON, an email will be sent to the subscriber notifying that an invoice was created for him and, the subscriber can view details online login in your connexo account.   
+* If invoice_automation organization flag is ON, an email will be sent to the subscriber notifying that an invoice was created for him and, the subscriber can view details online login in your connexo account. If the flag is OFF, the invoice will be generated but any notification email will be sent to the subscriber.     
 
 
 ## Calculating the next invoice date
