@@ -106,6 +106,12 @@ Creates invoices for postpaid accounts
 ## Example (application/json)
     $ curl -k -v -d@req.json -H "content-type: application/json" https://api.connexo.net/organization/invoices/generate
 
+Where req.json is something like this:
+
+```json
+  {
+    "orgz_id": "1"
+  }
 ----
 # <a name="api_subscriber_list"></a>/subscriber/list
 
