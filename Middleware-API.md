@@ -112,6 +112,7 @@ Where req.json is something like this:
   {
     "orgz_id": "1"
   }
+```
 ----
 # <a name="api_subscriber_list"></a>/subscriber/list
 
