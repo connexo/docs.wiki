@@ -29,6 +29,4 @@ Porque quizás el subscriber fue dado de alta mucho tiempo antes de crear su pri
 Porque corremos el riesgo de perder invoices. Por ejemplo, en el caso de que el job un día no corra por algún problema operativo.
 
 * **Qué pasa cuando deshabilitamos un subscriber o un account postpago?**
-
-Problema: Como la fecha del próximo invoice se calcula en base al último invoice generado, puede occurrir lo siguiente:   
-Si no tomamos en cuenta, cuando corre el job, los subscribers o accounts deshabilitados, y los habilitamos luego de un tiempo, el primer invoice del subscriber va a tener un periodo mayor a una semana o un mes.
+Problema: Como la fecha del próximo invoice se calcula en base al último invoice generado, puede occurrir lo siguiente: Si no tomamos en cuenta, cuando corre el job, los subscribers o accounts deshabilitados, y los habilitamos luego de un tiempo, el primer invoice del subscriber va a tener un periodo mayor a una semana o un mes.
