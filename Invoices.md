@@ -1,6 +1,6 @@
 ## Postpaid Accounts
 
-The billing day can be configured for each subscriber. Can be weekly or monthly.
+The billing day must be configured for each subscriber. Can be weekly or monthly.
 A job called [invoicing](https://github.com/connexo/switch_tools/tree/master/src/jobs) will run every hour checking if the current time match with the billing day of the subscriber of every organization.
 
 * If match, an invoice will be created for those subscribers.   
