@@ -10,7 +10,7 @@ A job called [invoicing](https://github.com/connexo/switch_tools/tree/master/src
 * If invoice_automation organization flag is ON, an email will be sent to the subscriber notifying that an invoice was created for him and, the subscriber can view details online login in your connexo account.   
 
 
-### Calculating the next invoice date
+## Calculating the next invoice date
 
 * Se toma el `to` del último invoice como `from` del próximo invoice.  
   
