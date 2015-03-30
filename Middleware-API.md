@@ -4,6 +4,7 @@ All entry points are relative to **/api**:
 
  * [/version](#version)
  * [/simulate](#simulate)
+ * [/organization/invoices/generate](#api_organization_invoices)
  * [/subscriber/list](#api_subscriber_list)
  * [/subscriber/:subscriber_id/accounts](#api_subscriber_accounts)
  * [/subscriber/recharge](#api_subscriber_recharge)
@@ -79,6 +80,32 @@ Simulates a call, returning an array of json calls (1 per route found to termina
            "from=12035551234 \
            "&to=00154115551122 \
            "&call_length=15"
+----
+# <a name="api_organization_invoices"></a>/organization/invoices/generate  
+
+## Description
+Creates invoices for postpaid accounts 
+
+## Methods
+ * POST
+
+## Accepts
+ * application/json
+ * application/x-www-form-urlencoded
+
+## Returns
+ * 200
+ * 400 (if an error occurs while trying to save an invoice or trying to upload the invoice file to amazon s3)
+
+## Required Arguments
+ * __orgz_id__: Organization ID.
+ 
+## Example (application/x-www-form-urlencoded)
+    $ curl -k -v -d "orgz_id=1" https://api.connexo.net/organization/invoices/generate
+
+## Example (application/json)
+    $ curl -k -v -d@req.json -H "content-type: application/json" https://api.connexo.net/organization/invoices/generate
+
 ----
 # <a name="api_subscriber_list"></a>/subscriber/list
 
