@@ -81,7 +81,7 @@ Simulates a call, returning an array of json calls (1 per route found to termina
            "&to=00154115551122 \
            "&call_length=15"
 ----
-# <a name="api_organization_invoices"></a>/organization/invoices/generate  
+# <a name="api_organization_invoices">/organization/invoices/generate</a>
 
 ## Description
 Creates invoices for postpaid accounts 
@@ -114,7 +114,40 @@ Where req.json is something like this:
   }
 ```
 ----
-# <a name="api_subscriber_list"></a>/subscriber/list
+# <a name="api_organization_invoices">/organization/accounts/recharge</a>
+
+## Description
+Recharges subscriber accounts via authorize net merchant if auto-recharge feature is enabled
+
+## Methods
+ * POST
+
+## Accepts
+ * application/json
+ * application/x-www-form-urlencoded
+
+## Returns
+ * 200
+ * 400 (if an error occurs while trying to recharge account)
+
+## Required Arguments
+ * __orgz_id__: Organization ID.
+ 
+## Example (application/x-www-form-urlencoded)
+    $ curl -k -v -d "orgz_id=1" https://api.connexo.net/organization/accounts/recharge
+
+## Example (application/json)
+    $ curl -k -v -d@req.json -H "content-type: application/json" https://api.connexo.net/organization/accounts/recharge
+
+Where req.json is something like this:
+
+```json
+  {
+    "orgz_id": "1"
+  }
+```
+----
+# <a name="api_subscriber_list">/subscriber/list</a>
 
 ## Description
 Returns the complete list of all subscribers.
