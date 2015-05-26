@@ -5,6 +5,7 @@ All entry points are relative to **/api**:
  * [/version](#version)
  * [/simulate](#simulate)
  * [/organization/invoices/generate](#api_organization_invoices)
+ * [/organization/accounts/recharge](#api_organization_accounts_recharge)
  * [/subscriber/list](#api_subscriber_list)
  * [/subscriber/:subscriber_id/accounts](#api_subscriber_accounts)
  * [/subscriber/recharge](#api_subscriber_recharge)
@@ -114,7 +115,7 @@ Where req.json is something like this:
   }
 ```
 ----
-# <a name="api_organization_invoices">/organization/accounts/recharge</a>
+# <a name="api_organization_accounts_recharge">/organization/accounts/recharge</a>
 
 ## Description
 Recharges subscriber accounts via authorize net merchant if auto-recharge feature is enabled
