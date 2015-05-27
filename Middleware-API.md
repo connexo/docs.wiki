@@ -95,7 +95,7 @@ Creates invoices for postpaid accounts
  * application/x-www-form-urlencoded
 
 ## Returns
- * 200
+ * 204
  * 400 (if an error occurs while trying to save an invoice or trying to upload the invoice file to amazon s3)
 
 ## Required Arguments
@@ -128,7 +128,7 @@ Recharges subscriber accounts via authorize net merchant if auto-recharge featur
  * application/x-www-form-urlencoded
 
 ## Returns
- * 200
+ * 204
  * 400 (if an error occurs while trying to recharge account)
 
 ## Required Arguments
