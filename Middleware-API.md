@@ -4,7 +4,7 @@ All entry points are relative to **/api**:
 
  * [/version](#api_version)
  * [/simulate](#api_simulate)
- * [/simulate](#api_cdr)
+ * [/cdr](#api_cdr)
  * [/organization/invoices/generate](#api_organization_invoices)
  * [/organization/accounts/recharge](#api_organization_accounts_recharge)
  * [/subscriber/list](#api_subscriber_list)
