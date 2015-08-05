@@ -83,7 +83,7 @@ Simulates a call, returning an array of json calls (1 per route found to termina
            "&to=00154115551122 \
            "&call_length=15"
 ----
-# <a name="api_cdr"></a>/simulate
+# <a name="api_cdr"></a>/cdr
 
 ## Description
 It will return approximately 200 cdr records each time for all the accounts of the customer.
@@ -99,8 +99,7 @@ It will return approximately 200 cdr records each time for all the accounts of t
  * __scroll_id__: Optional.
  
 ## Example
-    $ curl -k "https://api.connexo.net/cdr? \
-           "from=YYYY-MM-DDTHH:MM:SS"
+    $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS"
 ----
 # <a name="api_organization_invoices">/organization/invoices/generate</a>
 
