@@ -2,8 +2,9 @@
 
 All entry points are relative to **/api**:
 
- * [/version](#version)
- * [/simulate](#simulate)
+ * [/version](#api_version)
+ * [/simulate](#api_simulate)
+ * [/simulate](#api_cdr)
  * [/organization/invoices/generate](#api_organization_invoices)
  * [/organization/accounts/recharge](#api_organization_accounts_recharge)
  * [/subscriber/list](#api_subscriber_list)
@@ -81,6 +82,25 @@ Simulates a call, returning an array of json calls (1 per route found to termina
            "from=12035551234 \
            "&to=00154115551122 \
            "&call_length=15"
+----
+# <a name="api_cdr"></a>/simulate
+
+## Description
+It will return approximately 200 cdr records each time for all the accounts of the customer.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+
+## Required Arguments
+ * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS
+ * __scroll_id__: Optional.
+ 
+## Example
+    $ curl -k "https://api.connexo.net/cdr? \
+           "from=YYYY-MM-DDTHH:MM:SS"
 ----
 # <a name="api_organization_invoices">/organization/invoices/generate</a>
 
