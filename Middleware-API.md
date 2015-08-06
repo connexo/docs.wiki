@@ -86,7 +86,9 @@ Simulates a call, returning an array of json calls (1 per route found to termina
 # <a name="api_cdr"></a>/cdr
 
 ## Description
-It will return approximately 200 cdr records each time for all the accounts of the customer.
+It will return approximately 200 cdr records each time for all the accounts of the customer. For each record returns the following fields:  
+  ani_e164, dnis_e164, ani_src, dnis_src, ani_dst, dnis_dst, date_created, id, bill_time,
+  dial_status, trunk_name_dst, trunk_ip_dst
 
 ## Methods
  * GET
@@ -100,6 +102,11 @@ It will return approximately 200 cdr records each time for all the accounts of t
  
 ## Example
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS"
+
+## Response
+```json
+{"total"=>0, "total_rows"=>0, "rows"=>[], "scroll_id"=>"c2NhbjswOzE7dG90YWxfaGl0czowOw=="}
+```
 ----
 # <a name="api_organization_invoices">/organization/invoices/generate</a>
 
