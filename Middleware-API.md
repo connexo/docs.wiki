@@ -116,7 +116,12 @@ For each record returns the following fields:
 
 ## Response Example
 ```json
-{"total": 0, "total_rows": 0, "rows": [], "scroll_id": "c2NhbjswOzE7dG90YWxfaGl0czowOw=="}
+{
+  "total": 0, 
+  "total_rows": 0, 
+  "rows": [], 
+  "scroll_id": "c2NhbjswOzE7dG90YWxfaGl0czowOw=="
+}
 ```
 ----
 # <a name="api_organization_invoices">/organization/invoices/generate</a>
