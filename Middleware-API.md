@@ -114,9 +114,9 @@ For each record returns the following fields:
 ## Example
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS"
 
-## Response
+## Response Example
 ```json
-"{"total"=>0, "total_rows"=>0, "rows"=>[], "scroll_id"=>"c2NhbjswOzE7dG90YWxfaGl0czowOw=="}"
+{"total": 0, "total_rows": 0, "rows": [], "scroll_id": "c2NhbjswOzE7dG90YWxfaGl0czowOw=="}
 ```
 ----
 # <a name="api_organization_invoices">/organization/invoices/generate</a>
