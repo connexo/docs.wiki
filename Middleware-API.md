@@ -117,9 +117,25 @@ For each record returns the following fields:
 ## Response Example
 ```json
 {
-  "total": 0, 
-  "total_rows": 0, 
-  "rows": [], 
+  "total": 1, 
+  "total_rows": 1, 
+  "rows": [{
+    "id":"a957ecd6-1f58-11e5-45g3-a1d7e9eae771",
+    "ani_dst":"17862799916",
+    "trunk_ip_dst":"1.2.3.4",
+    "ani_src":"17862799916",
+    "dial_status":"answer",
+    "ani_e164":"17862799916",
+    "bill_time":7,
+    "date_created":1435690136000,
+    "trunk_name_dst":"Carrier.1.2.3.4",
+    "dnis_e164":"14082571500",
+    "dnis_src":"14082571500",
+    "dnis_dst":"14082571500",
+    "type":"cdr",
+    "_id":"a957ecd6-1f58-11e5-45g3-a1d7e9eae771-5",
+    "date_created_as_string":"2015-06-30T15:48:56-03:00"
+  }], 
   "scroll_id": "c2NhbjswOzE7dG90YWxfaGl0czowOw=="
 }
 ```
