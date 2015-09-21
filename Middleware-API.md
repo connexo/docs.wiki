@@ -1,7 +1,25 @@
+# Authentication
+
+[Basic HTTP Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) is supported. To use it, you have to acquire an API key from the backend or frontend interfaces. Then, for each HTTP request sent to the API, include a header like the following:
+
+```
+Authorization: Basic AUTHSTRING
+```
+
+Where **AUTHSTRING** is a base64 of a string composed like this:
+```
+key:secret
+```
+
+Trying it with curl: Use the **-uKEY:SECRET** switch, like:
+```
+$ curl -vXGET https://api.connexo.net/subscriber/list -u4084451d8994f7cb1cafa39eebaae1ea:80013271e873343a6bff7893508e6c700
+```
+----
+
 # Complete list
 
 All entry points are relative to **/api**:
-
  * [/version](#api_version)
  * [/simulate](#api_simulate)
  * [/cdr](#api_cdr)
