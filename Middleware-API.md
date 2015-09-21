@@ -108,11 +108,12 @@ For each record returns the following fields:
  * 200
 
 ## Required Arguments
- * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS
+ * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS. Optional.
  * __scroll_id__: Optional.
  
-## Example
+## Examples
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS"
+    $ curl -k "https://api.connexo.net/cdr?scroll_id=c2NhbjswOzE7dG90YWxfaGl0czowOw=="
 
 ## Response Example
 ```json
@@ -139,6 +140,8 @@ For each record returns the following fields:
   "scroll_id": "c2NhbjswOzE7dG90YWxfaGl0czowOw=="
 }
 ```
+
+
 ----
 # <a name="api_organization_invoices">/organization/invoices/generate</a>
 
