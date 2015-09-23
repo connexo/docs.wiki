@@ -128,7 +128,7 @@ For each record returns the following fields:
 ## Required Arguments
  * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS. Optional.
  * __scroll_id__: Optional.
- * __account_id__: Optional.
+ * __account_id__: The account must be enabled. Optional.
  
 ## Examples
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS"
