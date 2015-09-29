@@ -116,8 +116,9 @@ For each record returns the following fields:
   - id
   - bill_time
   - dial_status
-  - trunk_name_dst
-  - trunk_ip_dst  
+  - account_id
+  - trunk_name
+  - trunk_ip  
 
 ## Methods
  * GET
@@ -142,13 +143,14 @@ For each record returns the following fields:
   "rows": [{
     "id":"a957ecd6-1f58-11e5-45g3-a1d7e9eae771",
     "ani_dst":"17862799916",
-    "trunk_ip_dst":"1.2.3.4",
     "ani_src":"17862799916",
     "dial_status":"answer",
     "ani_e164":"17862799916",
     "bill_time":7,
     "date_created":1435690136000,
-    "trunk_name_dst":"Carrier.1.2.3.4",
+    "account_id": 2,
+    "trunk_ip":"1.2.3.4",
+    "trunk_name":"Carrier.1.2.3.4",
     "dnis_e164":"14082571500",
     "dnis_src":"14082571500",
     "dnis_dst":"14082571500",
