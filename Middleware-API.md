@@ -125,7 +125,8 @@ For each record returns the following fields:
 
 ## Returns
  * 200
- * 402 (account without balance and allow_access_to_cdr_api_without_balance flag turned off)
+ * 402 (account without balance and allow_access_to_cdr_api_without_balance flag turned off)   
+ * 400 (if an error occurs)
 
 ## Required Arguments
  * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS. Optional.
