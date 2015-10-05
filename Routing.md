@@ -2,7 +2,7 @@
 Here's a brief description of the first steps in a call lifecycle. The term **trunk** is used intensively here, so you might want to also read the [[Trunks]] wiki entry.
 
 ### Trunk recognition
- - New call from a trunk to the given endpoint. The endpoint determines the organization.
+ - New call from a trunk to the given endpoint. The endpoint determines the **source organization**.
  - If the endpoint does not belong to an organization, the call ends with error **unknown_source_organization**.
  - Since [#226](https://github.com/vip2phone/switch/issues/226) The following characters are stripped from the ani and dnis:
   - `+`
