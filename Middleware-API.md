@@ -342,6 +342,7 @@ Returns the complete list of all the accounts known for the authenticated subscr
 
 ## Returns
  * 200
+ * 404 (if an error occurs)
  * 400 (if api keys doesn't belongs to a subscriber user)
 
 ## Example
