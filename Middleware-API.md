@@ -335,7 +335,7 @@ Returns the complete list of all the accounts known for the given subscriber.
 # <a name="api_me_accounts"></a>/me/accounts
 
 ## Description
-Returns the complete list of all the accounts known for the authenticated subscriber.
+Returns the complete list of all the accounts known for the authenticated subscriber user.
 
 ## Methods
  * GET
