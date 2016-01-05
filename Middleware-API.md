@@ -27,6 +27,7 @@ All entry points are relative to **/api**:
  * [/organization/accounts/recharge](#api_organization_accounts_recharge)
  * [/subscriber/list](#api_subscriber_list)
  * [/subscriber/:subscriber_id/accounts](#api_subscriber_accounts)
+ * [/me/accounts](#api_me_accounts)
  * [/subscriber/recharge](#api_subscriber_recharge)
  * [/plan/list](#api_plan_list)
  * [/plan](#api_plan)
@@ -134,10 +135,12 @@ For each record returns the following fields:
 ## Required Arguments
  * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS. Optional.
  * __scroll_id__: Optional.
- * __account_id__: The account must be enabled. Optional.
+ * __account_id__: The account must be enabled. Optional. Can be a comma-separated string to allow filtering by multiple accounts.
  
 ## Examples
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS"
+    $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&account_id=3"
+    $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&account_id=2,110"
     $ curl -k "https://api.connexo.net/cdr?scroll_id=c2NhbjswOzE7dG90YWxfaGl0czowOw=="
 
 ## Response Example
@@ -313,6 +316,36 @@ Returns the complete list of all the accounts known for the given subscriber.
 
 ## Example
     $ curl -k "https://api.connexo.net/subscriber/1/accounts"
+
+```json
+  [
+    {
+      "id": 1,
+      "funds": "100000.0",
+      "credit": "0.0",
+      "subscriber_id": 1,
+      "plan_id": 1,
+      "postpaid": true,
+      "description": "account description"
+      "created": "2013-05-29T09:40:59-03:00"
+    }
+  ]
+```
+----
+# <a name="api_me_accounts"></a>/me/accounts
+
+## Description
+Returns the complete list of all the accounts known for the authenticated subscriber.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 400 (if api keys doesn't belongs to a subscriber user)
+
+## Example
+    $ curl -k "https://api.connexo.net/me/accounts"
 
 ```json
   [
