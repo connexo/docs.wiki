@@ -28,6 +28,7 @@ All entry points are relative to **/api**:
  * [/subscriber/list](#api_subscriber_list)
  * [/subscriber/:subscriber_id/accounts](#api_subscriber_accounts)
  * [/me/accounts](#api_me_accounts)
+ * [/me/dids](#api_me_dids)
  * [/subscriber/recharge](#api_subscriber_recharge)
  * [/plan/list](#api_plan_list)
  * [/plan](#api_plan)
@@ -361,6 +362,52 @@ Returns the complete list of all the accounts known for the authenticated subscr
       "created": "2013-05-29T09:40:59-03:00"
     }
   ]
+```
+----
+# <a name="api_me_dids"></a>/me/dids
+
+## Description
+Returns a paginated list of dids known for the authenticated subscriber user.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 404 (if an error occurs)
+ * 400 (if api keys doesn't belongs to a subscriber user)
+
+## Required Arguments
+
+ * __page__: Integer > 0. Defines the offset from the first result you want to fetch.
+ * __limit__: Integer. Allows you to configure the maximum amount of rows to be returned.
+
+## Example
+    $ curl -k "https://api.connexo.net/me/dids?page=2&limit=25"
+
+```json
+  {
+    "total":25,
+    "total_rows": 500,
+    "rows": [{
+      "id": 1,
+      "number": 130312345678,
+      "plan": "Basic",
+      "account": "Description",
+      "forward_to": null,
+      "tags": [{"name": "TAG_NAME", "color": "FF00FF"}],                
+      "subscriber_id": 1,
+      "subscriber_inbound_first_unit_length": 120,
+      "subscriber_inbound_first_unit_cost": "0.002",
+      "subscriber_inbound_next_unit_length": 120,
+      "subscriber_inbound_next_unit_cost": "0.004",
+      "organization_nrc": "0.01",
+      "organization_mrc": "0.01",
+      "type": "local",
+      "country_iso2": "US",
+      "country_name": "UNITED STATES"
+   },
+   ...
 ```
 ----
 # <a name="api_subscriber_recharge"></a>/subscriber/recharge
