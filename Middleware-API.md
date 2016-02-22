@@ -134,14 +134,17 @@ For each record returns the following fields:
  * 400 (if an error occurs)
 
 ## Required Arguments
- * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS. Optional.
+ * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS.
  * __scroll_id__: Optional.
  * __account_id__: The account must be enabled. Optional. Can be a comma-separated string to allow filtering by multiple accounts.
+ * __did__: Did number. Optional. Can be a comma-separated string to allow filtering by multiple dids.
  
 ## Examples
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS"
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&account_id=3"
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&account_id=2,110"
+    $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&did=50640329000"
+    $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&did=50640329000,5078339000"
     $ curl -k "https://api.connexo.net/cdr?scroll_id=c2NhbjswOzE7dG90YWxfaGl0czowOw=="
 
 ## Response Example
