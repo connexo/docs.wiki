@@ -363,7 +363,6 @@ Returns the complete list of all the accounts known for the organization.
       "created": "2013-05-29T09:40:59-03:00",
       "organization_id": 1,
       "enabled": 1,                     
-      "auto_recharge_fail": 0,
       "postpaid": false,
       "balance": "250.0",
       "available_dids": 10,
