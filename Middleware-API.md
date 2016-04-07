@@ -27,6 +27,7 @@ All entry points are relative to **/api**:
  * [/organization/accounts/recharge](#api_organization_accounts_recharge)
  * [/subscriber/list](#api_subscriber_list)
  * [/subscriber/:subscriber_id/accounts](#api_subscriber_accounts)
+ * [/account/list](#api_accounts)
  * [/me/accounts](#api_me_accounts)
  * [/me/dids](#api_me_dids)
  * [/subscriber/recharge](#api_subscriber_recharge)
@@ -332,6 +333,47 @@ Returns the complete list of all the accounts known for the given subscriber.
       "postpaid": true,
       "description": "account description"
       "created": "2013-05-29T09:40:59-03:00"
+    }
+  ]
+```
+----
+# <a name="api_accounts"></a>/account/list
+
+## Description
+Returns the complete list of all the accounts known for the organization.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+
+## Example
+    $ curl -k "https://api.connexo.net/account/list"
+
+```json
+  [
+    {
+      "id": 1,
+      "credit": "0.0",
+      "subscriber_id": 1,
+      "plan_id": 1,
+      "postpaid": true,
+      "description": "account description"
+      "created": "2013-05-29T09:40:59-03:00",
+      "organization_id": 1,
+      "enabled": 1,                     
+      "auto_recharge_fail": 0,
+      "postpaid": false,
+      "balance": "250.0",
+      "available_dids": 10,
+      "plan_name": "Inicial",
+      "plan_recharge_max_value": 200,
+      "plan_recharge_increment_steps": 50,
+      "daily_usage_limit_alert": null,
+      "allow_access_to_cdr_api_without_balance": 0,
+      "services_charge_failed_calls": 0,
+      "services_call_failed_cost": null
     }
   ]
 ```
