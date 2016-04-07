@@ -361,7 +361,7 @@ Returns the complete list of all the accounts known for the organization.
       "description": "account description"
       "created": "2013-05-29T09:40:59-03:00",
       "organization_id": 1,
-      "enabled": 1,                     
+      "enabled": true,                     
       "postpaid": false,
       "balance": "250.0",
       "available_dids": 10,
@@ -369,8 +369,8 @@ Returns the complete list of all the accounts known for the organization.
       "plan_recharge_max_value": 200,
       "plan_recharge_increment_steps": 50,
       "daily_usage_limit_alert": null,
-      "allow_access_to_cdr_api_without_balance": 0,
-      "services_charge_failed_calls": 0,
+      "allow_access_to_cdr_api_without_balance": false,
+      "services_charge_failed_calls": false,
       "services_call_failed_cost": null
     }
   ]
