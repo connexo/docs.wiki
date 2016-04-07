@@ -358,7 +358,6 @@ Returns the complete list of all the accounts known for the organization.
       "credit": "0.0",
       "subscriber_id": 1,
       "plan_id": 1,
-      "postpaid": true,
       "description": "account description"
       "created": "2013-05-29T09:40:59-03:00",
       "organization_id": 1,
