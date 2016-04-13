@@ -359,7 +359,7 @@ Returns the complete list of all dids known for the given subscriber.
 
 ```json
   {
-    "total_rows": 2,
+    "total_rows": 1,
     "rows": [{
        "id": 857,
        "number": 1542610044455,
@@ -370,7 +370,7 @@ Returns the complete list of all dids known for the given subscriber.
        "plan": "Inicial",
        "routing_plan_id": 1,
        "routing_plan": "Regular",
-       "description": "Inicial Prepago",
+       "description": "Prepago",
        "allow_incoming": 1,
        "organization_mrc": "0.01",
        "organization_nrc": "0.01",
@@ -381,9 +381,8 @@ Returns the complete list of all dids known for the given subscriber.
        "country_iso2": "US",
        "country_name": "UNITED STATES",
        "type": "local" 
-       ...   
-    ]
-}
+     }]
+  }
 ```
 ----
 # <a name="api_accounts"></a>/account/list
