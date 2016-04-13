@@ -27,6 +27,7 @@ All entry points are relative to **/api**:
  * [/organization/accounts/recharge](#api_organization_accounts_recharge)
  * [/subscriber/list](#api_subscriber_list)
  * [/subscriber/:subscriber_id/accounts](#api_subscriber_accounts)
+ * [/subscriber/:subscriber_id/dids](#api_subscriber_dids)
  * [/account/list](#api_accounts)
  * [/me/accounts](#api_me_accounts)
  * [/me/dids](#api_me_dids)
@@ -335,6 +336,54 @@ Returns the complete list of all the accounts known for the given subscriber.
       "created": "2013-05-29T09:40:59-03:00"
     }
   ]
+```
+----
+# <a name="api_subscriber_dids"></a>/subscriber/:subscriber_id/dids
+
+## Description
+Returns the complete list of all dids known for the given subscriber.
+
+## Methods
+ * GET
+
+## Returns
+ * 200
+ * 400 (on invalid or missing arguments)
+
+## Required Arguments
+
+ * __subscriber_id__: Integer.
+
+## Example
+    $ curl -k "https://api.connexo.net/subscriber/1/dids"
+
+```json
+  {
+    "total_rows": 2,
+    "rows": [{
+       "id": 857,
+       "number": 1542610044455,
+       "account_id": 1,
+       "subscriber_id": 1,
+       "numplan_id": 1,
+       "numplan": "USA",
+       "plan": "Inicial",
+       "routing_plan_id": 1,
+       "routing_plan": "Regular",
+       "description": "Inicial Prepago",
+       "allow_incoming": 1,
+       "organization_mrc": "0.01",
+       "organization_nrc": "0.01",
+       "subscriber_inbound_first_unit_length": 1,
+       "subscriber_inbound_first_unit_cost": "2.0",
+       "subscriber_inbound_next_unit_length": 3,
+       "subscriber_inbound_next_unit_cost": "4.0",
+       "country_iso2": "US",
+       "country_name": "UNITED STATES",
+       "type": "local" 
+       ...   
+    ]
+}
 ```
 ----
 # <a name="api_accounts"></a>/account/list
