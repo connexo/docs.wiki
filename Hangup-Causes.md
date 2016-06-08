@@ -1,7 +1,5 @@
 Used in [#51](https://github.com/vip2phone/switch/issues/51)
 
-FS Causes: https://wiki.freeswitch.org/wiki/Hangup_Causes
-
 ## Error translation
 
 For background on what's behind all of these errors, see [[Routing]].
