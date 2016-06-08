@@ -1,3 +1,9 @@
+# Endpoint
+
+Your endpoint should look like **https://api-<your organization name>.connexo.net/**
+
+Please [send as an email to support@connexo.net](mailto:support@connexo.net) if you don't have this information. In the examples below you will find the endpoint https://api.connexo.net/ as a mere example.
+
 # Authentication
 
 [Basic HTTP Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) is supported. To use it, you have to acquire an API key from the backend or frontend interfaces. Then, for each HTTP request sent to the API, include a header like the following:
