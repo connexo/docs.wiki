@@ -35,4 +35,4 @@ For a call of 45 seconds, the first 15 seconds are charge with a rate of 0.015/m
 
 ## LCR Calculation
 
-An average call length (See [[Configuration Options]]) is used to calculate the cost (using the variables above), and this is the LCR cost used to sort the routes.
+An average call length is used to calculate the cost (using the variables above), and this is the LCR cost used to sort the routes. You can change this value in your admin panel.
