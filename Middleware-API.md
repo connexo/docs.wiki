@@ -176,6 +176,7 @@ __(*)__ You must filter by one of them or both.
     "ani_e164":"17862799916",
     "bill_time":7,
     "date_created":1435690136000,
+    "dial_end_time":1435690136000,
     "account_id_dst": null,
     "account_id_src": 2,
     "trunk_ip_src":"1.2.3.4",
