@@ -144,9 +144,9 @@ For each record returns the following fields:
 
 ## Required Arguments
  * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS. __(*)__ 
- * __to__: Optional. Date. Format: YYYY-MM-DDTHH:MM:SS. Default to now. 
+ * __to__: Optional. Date. Format: YYYY-MM-DDTHH:MM:SS. Defaults to now. 
  * __end_from__: Date. Format: YYYY-MM-DDTHH:MM:SS. __(*)__ 
- * __end_to__: Optional. Date. Format: YYYY-MM-DDTHH:MM:SS. Default to now. 
+ * __end_to__: Optional. Date. Format: YYYY-MM-DDTHH:MM:SS. Defaults to now. 
  * __scroll_id__: Optional.
  * __account_id__: The account must be enabled. Optional. Can be a comma-separated string to allow filtering by multiple accounts.
  * __did__: Did number. Optional. Can be a comma-separated string to allow filtering by multiple dids.
