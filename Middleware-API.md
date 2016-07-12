@@ -123,6 +123,7 @@ For each record returns the following fields:
   - ani_dst
   - dnis_dst
   - date_created
+  - dial_end_time
   - id
   - bill_time
   - dial_status
@@ -142,13 +143,20 @@ For each record returns the following fields:
  * 400 (if an error occurs)
 
 ## Required Arguments
- * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS.
+ * __from__: Date. Format: YYYY-MM-DDTHH:MM:SS. __(*)__ 
+ * __to__: Optional. Date. Format: YYYY-MM-DDTHH:MM:SS. Default to now. 
+ * __end_from__: Date. Format: YYYY-MM-DDTHH:MM:SS. __(*)__ 
+ * __end_to__: Optional. Date. Format: YYYY-MM-DDTHH:MM:SS. Default to now. 
  * __scroll_id__: Optional.
  * __account_id__: The account must be enabled. Optional. Can be a comma-separated string to allow filtering by multiple accounts.
  * __did__: Did number. Optional. Can be a comma-separated string to allow filtering by multiple dids.
  
+__(*)__ You must filter by one of them or both.
+
 ## Examples
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS"
+    $ curl -k "https://api.connexo.net/cdr?end_from=YYYY-MM-DDTHH:MM:SS"
+    $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&end_from=YYYY-MM-DDTHH:MM:SS"
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&account_id=3"
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&account_id=2,110"
     $ curl -k "https://api.connexo.net/cdr?from=YYYY-MM-DDTHH:MM:SS&did=50640329000"
