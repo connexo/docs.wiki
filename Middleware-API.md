@@ -186,7 +186,8 @@ __(*)__ You must filter by one of them or both.
     "dnis_e164":"14082571500",
     "dnis_src":"14082571500",
     "dnis_dst":"14082571500",
-    "date_created_as_string":"2015-06-30T15:48:56-03:00"
+    "date_created_as_string":"2015-06-30T15:48:56-03:00",
+    "dial_end_time_as_string":"2015-06-30T15:48:56-03:00"
   }], 
   "scroll_id": "c2NhbjswOzE7dG90YWxfaGl0czowOw=="
 }
